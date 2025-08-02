@@ -1,0 +1,142 @@
+.book-card-component {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.book-card-component:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.book-image-container {
+  height: 220px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f3f4f6;
+}
+
+.book-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.book-card-component:hover .book-image {
+  transform: scale(1.05);
+}
+
+.book-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.book-content h3 {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+  color: #1f2937;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.book-content p {
+  margin: 6px 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.book-content p strong {
+  color: #374151;
+}
+
+.availability {
+  font-weight: 600;
+}
+
+.availability.available {
+  color: #059669;
+}
+
+.availability.unavailable {
+  color: #dc2626;
+}
+
+.book-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.view-details-button {
+  flex: 1;
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.view-details-button:hover {
+  background-color: #4b5563;
+}
+
+.borrow-button-component {
+  flex: 1;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.borrow-button-component:hover:not(.unavailable):not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.borrow-button-component.unavailable,
+.borrow-button-component:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .book-content {
+    padding: 16px;
+  }
+  
+  .book-card-actions {
+    flex-direction: column;
+  }
+  
+  .view-details-button,
+  .borrow-button-component {
+    width: 100%;
+  }
+}
